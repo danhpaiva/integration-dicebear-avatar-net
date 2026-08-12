@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+
+  <data name="ErroObterUsuario" xml:space="preserve">
+    <value>Erro ao obter Usuario</value>
+  </data>
+  <data name="ErroGerarPdf" xml:space="preserve">
+    <value>Erro ao gerar PDF de exemplo</value>
+  </data>
+  <data name="IdUsuarioInvalido" xml:space="preserve">
+    <value>Id do usuário é inválido.</value>
+  </data>
+  <data name="LimiteRequisicoesTitulo" xml:space="preserve">
+    <value>Limite de Requisições</value>
+  </data>
+  <data name="LimiteRequisicoesMensagem" xml:space="preserve">
+    <value>Você excedeu o limite de requisições. Aguarde e tente novamente.</value>
+  </data>
+  <data name="ErroObterAvatar" xml:space="preserve">
+    <value>Erro ao obter avatar</value>
+  </data>
+  <data name="ErroObterEstilosAvatar" xml:space="preserve">
+    <value>Erro ao obter estilos de avatar</value>
+  </data>
+  <data name="SeedAvatarInvalido" xml:space="preserve">
+    <value>Seed do avatar é inválido.</value>
+  </data>
+  <data name="EstiloAvatarInvalido" xml:space="preserve">
+    <value>Estilo do avatar é inválido.</value>
+  </data>
+  <data name="FormatoAvatarInvalido" xml:space="preserve">
+    <value>Formato do avatar é inválido. Formatos aceitos: svg, png, jpg, webp, avif.</value>
+  </data>
+</root>
