@@ -117,10 +117,69 @@ docker run -p 8080:8080 consumer-dicebear-api
 | `GET` | `/api/Avatar?estilo={estilo}&seed={seed}&formato={svg\|png\|jpg\|webp\|avif}` | Gera um avatar determinístico. `formato` é opcional (padrão `svg`) |
 | `GET` | `/api/Avatar/estilos` | Lista os estilos de avatar disponíveis na API do DiceBear |
 
+Todos os parâmetros são passados via **query string** (a API não recebe corpo/payload JSON). `estilo` e `seed` são obrigatórios; `formato` é opcional (padrão `svg`, aceita `svg`, `png`, `jpg`, `webp` ou `avif`).
+
+#### Exemplos de sucesso
+
 ```powershell
+# SVG (padrão) salvo em arquivo
 curl "http://localhost:5106/api/Avatar?estilo=lorelei&seed=daniel" -o avatar.svg
+
+# PNG, usando um e-mail como seed determinística
+curl "http://localhost:5106/api/Avatar?estilo=bottts&seed=daniel@example.com&formato=png" -o avatar.png
+
+# Listar os estilos disponíveis
 curl "http://localhost:5106/api/Avatar/estilos"
 ```
+
+Resposta de sucesso (`200 OK`, `Content-Type: image/svg+xml`): o corpo é o SVG binário do avatar (não é JSON).
+
+Resposta de `GET /api/Avatar/estilos` (`200 OK`, `Content-Type: application/json`):
+
+```json
+["adventurer","adventurer-neutral","avataaars","avataaars-neutral","big-ears","big-ears-neutral", "..."]
+```
+
+#### Exemplos de erro
+
+`estilo` ou `seed` ausentes — validação automática do ASP.NET Core (`400 Bad Request`):
+
+```powershell
+curl "http://localhost:5106/api/Avatar"
+```
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "seed": ["The seed field is required."],
+    "estilo": ["The estilo field is required."]
+  },
+  "traceId": "00-..."
+}
+```
+
+`formato` inválido — validação de negócio, mensagem localizada (`400 Bad Request`, `Content-Type: text/plain`):
+
+```powershell
+curl "http://localhost:5106/api/Avatar?estilo=lorelei&seed=daniel&formato=bmp"
+```
+```text
+Formato do avatar é inválido. Formatos aceitos: svg, png, jpg, webp, avif.
+```
+
+`estilo` inexistente — a API repassa a requisição ao DiceBear, que rejeita o estilo (`400 Bad Request`, `Content-Type: text/plain`):
+
+```powershell
+curl "http://localhost:5106/api/Avatar?estilo=estilo-que-nao-existe&seed=daniel"
+```
+```text
+Erro ao obter avatar
+```
+
+> Envie o header `Accept-Language: en` para receber as mensagens de erro em inglês (localização pt-BR/en via `IStringLocalizer`).
 
 ## Configuração
 
