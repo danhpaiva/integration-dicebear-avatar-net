@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Consumer.DiceBear.API/Consumer.DiceBear.API.csproj" />
+  <Project Path="Consumer.DiceBear.Entidades/Consumer.DiceBear.Entidades.csproj" />
+  <Project Path="Consumer.DiceBear.Integracoes/Consumer.DiceBear.Integracoes.csproj" />
+  <Project Path="Consumer.DiceBear.Servico/Consumer.DiceBear.Servico.csproj" />
+  <Project Path="Consumer.DiceBear.Teste/Consumer.DiceBear.Teste.csproj" />
+  <Project Path="Consumer.DiceBear.Transversais/Consumer.DiceBear.Transversais.csproj" />
+</Solution>
